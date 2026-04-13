@@ -13,6 +13,8 @@
     "vite-plugin-glsl": "^1.6.0"
   },
   "dependencies": {
+    "@theatre/core": "^0.7.2",
+    "@theatre/studio": "^0.7.2",
     "dat.gui": "^0.7.9",
     "three": "^0.183.2"
   }

@@ -65,11 +65,11 @@ const CustomPass={
 		// newUV.x= 0.0;
 		// newUV.x= length(centerdUV);
 		newUV.x = mix(vUv.x, length(p), progress);
-		newUV.y = mix(vUv.y, 0.0, progress);
+		newUV.y = mix(vUv.y, 0.5, progress);
 
 		vec4 color=texture2D(tDiffuse,newUV);
-		// gl_FragColor=color;
-		gl_FragColor = vec4(length(p), 0.0, 0.0, 1.0);
+		gl_FragColor=color;
+		// gl_FragColor = vec4(length(p), 0.0, 0.0, 1.0);
 	}`
  
 };

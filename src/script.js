@@ -1,5 +1,10 @@
 import * as THREE from 'three';
 import * as dat from 'dat.gui';
+import { getProject, types as t } from '@theatre/core'
+import studioModule from '@theatre/studio'
+
+studioModule.default.initialize()
+
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 
 import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
@@ -70,9 +75,20 @@ textures.forEach((t, i) => {
   scene.add(planeMesh);
   meshes.push(planeMesh);
   planeMesh.position.x = i - 1;
-  planeMesh.position.y = - 1;
-  planeMesh.rotation.z = Math.PI/2;
+  // planeMesh.position.y = - 1;
+  planeMesh.rotation.z = Math.PI / 2;
 })
+
+const project = getProject('THREE.js x Theatre.js')
+const sheet = project.sheet('Scene')
+
+const distortion = sheet.object(
+  'Distortion',
+  {
+    progress: t.number(0,{range:[0,1]}),
+    bar: true
+  }
+)
 
 const gui = new dat.GUI();
 const options = {
@@ -82,12 +98,20 @@ const options = {
 
 gui.add(options, 'progress', 0, 1, 0.01);
 gui.add(options, 'scale', 0, 10, 0.01);
+distortion.onValuesChange(newValues => {
+  console.log(newValues);
+  effect1.uniforms['progress'].value = newValues.progress;
+
+})
 
 function animate(time) {
+  meshes.forEach((m, i) => {
+    // m.position.y = -options.progress;
+    m.rotation.z = options.progress * Math.PI / 2
+  });
   const t = time * 0.001;
   planeMaterial.uniforms.time.value = t;
   effect1.uniforms['time'].value = t;
-  effect1.uniforms['progress'].value = options.progress;
   effect1.uniforms['scale'].value = options.scale;
 
   composer.render();
